@@ -15,8 +15,9 @@ from loop import run_agent_loop
 
 servers = [
     "time-mcp-server/server.py",
-    "weather-mcp-server/server.py"
-    
+    #"weather-mcp-server/server.py"
+    "http://127.0.0.1:8000/mcp",
+    "https://mcp.apify.com?tools=socialscrapers/x-profile-scraper,socialscrapers/x-tweet-scraper",
 ]
 
 load_dotenv()

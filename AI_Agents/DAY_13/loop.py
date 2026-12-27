@@ -6,6 +6,7 @@ from state import (
     can_continue,
     finish
 )
+from fastmcp.exceptions import ToolError
 
 
 async def run_agent_loop(
@@ -42,11 +43,14 @@ async def run_agent_loop(
 
             break
 
-        observation = await execute_action(
-            action,
-            state,
-            tool_registry
-        )
+        try:
+            observation = await execute_action(
+                action,
+                state,
+                tool_registry
+            )
+        except ToolError as error:
+            observation = f"Tool error: {error}"
 
         add_action(
             state,

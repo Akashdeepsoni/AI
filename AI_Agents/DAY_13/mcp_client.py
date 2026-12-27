@@ -1,9 +1,19 @@
 from fastmcp import Client
+import os
 
 
 async def connect(server):
 
-    client = Client(server)
+    auth = (
+        os.getenv("APIFY_TOKEN")
+        if server.startswith("https://mcp.apify.com")
+        else None
+    )
+
+    client = Client(
+        server,
+        auth=auth
+    )
 
     await client.__aenter__()
 

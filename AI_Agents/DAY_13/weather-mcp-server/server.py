@@ -27,4 +27,8 @@ if __name__ == "__main__":
         "Starting Weather MCP Server..."
     )
 
-    mcp.run()
+    mcp.run(
+        transport="http",
+        host="127.0.0.1",
+        port=8000
+    )

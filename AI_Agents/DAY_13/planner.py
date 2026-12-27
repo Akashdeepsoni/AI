@@ -27,7 +27,7 @@ Description:
 {tool.description}
 
 Input Schema:
-{tool.inputSchema}
+{tool.input_schema}
 
 ----------------------------
 """
@@ -82,6 +82,26 @@ Rules:
 5. Return ONLY valid JSON.
 
 6. Do not explain your answer.
+
+7. For requests to scrape X/Twitter tweets, choose
+   `socialscrapers--x-tweet-scraper` directly.
+
+8. `socialscrapers--x-tweet-scraper` requires a
+   `handles` array. Infer handles from the request.
+   For a general AI-news request with no handles,
+   use credible AI accounts such as OpenAI, xAI,
+   GoogleDeepMind, and AnthropicAI.
+
+9. Set `maxTweetsPerProfile` to 3 for a request
+   asking for top tweets.
+
+10. Never use `get-actor-run` to start a scrape.
+    Use it only when a previous observation contains
+    a run ID and the request asks to check that run.
+
+11. When a scraping tool returns a run ID or dataset
+    ID, use `get-dataset-items` to retrieve the
+    scraped rows before returning FINISH.
 
 Use exactly this format:
 
