@@ -1,14 +1,34 @@
+import asyncio
+
+from langchain.agents import create_agent
+
 from model import model
-from prompt import prompt
-from langchain_core.output_parsers import StrOutputParser
+from mcp_tools import client
 
-parser = StrOutputParser()
-chain = (prompt | model | parser)
 
-response = chain.invoke(
-    {
-        "question": "What is an autonomous AI agent?"
-    }
-)
+async def main():
+    tools = await client.get_tools()
 
-print(response) 
+    agent = create_agent(
+        model=model,
+        tools=tools
+    )
+
+    result = await agent.ainvoke(
+        {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": "What is the current time?"
+                }
+            ]
+        }
+    )
+
+    print("\nFINAL ANSWER")
+    print(result["messages"][-1].content)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+
