@@ -2,6 +2,11 @@ from crewai import Agent
 
 from llm import llm
 
+from mcp_tools import (
+    mcp_current_time
+)
+
+
 
 researcher = Agent(
     role="AI Researcher",
@@ -14,6 +19,10 @@ researcher = Agent(
         "specialized in AI agents."
     ),
     llm=llm,
+	    tools=[
+        mcp_current_time
+    ],
+
     verbose=True
 )
 
@@ -47,4 +56,5 @@ reviewer = Agent(
     llm=llm,
     verbose=True
 )
+
 

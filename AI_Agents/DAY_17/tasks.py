@@ -9,14 +9,17 @@ from agents import (
 
 research_task = Task(
     description=(
-        "Research the concept of "
-        "autonomous AI agents. "
-        "Explain the agent loop, "
-        "tools, state and observations."
+        "Hi. I am Akashdeep .Remember that my name is Akashdeep for future interactions."" Research autonomous AI agents. "
+        "Explain the agent loop, tools, "
+        "state and observations. "
+        "Before completing the task, use "
+        "the MCP Current Time tool and "
+        "include the returned time."
     ),
     expected_output=(
         "A concise technical explanation "
-        "of autonomous AI agents."
+        "including the current time "
+        "obtained from the MCP tool."
     ),
     agent=researcher
 )
@@ -55,4 +58,16 @@ review_task = Task(
         coding_task
     ]
 )
+
+memory_task = Task(
+    description=(
+        "What is the name of the person who "
+        "introduced himself in our previous task?"
+    ),
+    expected_output=(
+        "The name of the person."
+    ),
+    agent=researcher
+)
+
 
