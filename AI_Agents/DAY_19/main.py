@@ -1,12 +1,14 @@
 from model import model
 from prompt import prompt
+from langchain_core.output_parsers import StrOutputParser
 
-messages = prompt.invoke(
+parser = StrOutputParser()
+chain = (prompt | model | parser)
+
+response = chain.invoke(
     {
         "question": "What is an autonomous AI agent?"
     }
 )
 
-response = model.invoke(messages)
-
-print(response.content)
+print(response) 
