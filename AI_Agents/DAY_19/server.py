@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from fastmcp import FastMCP
+from mcp.server.fastmcp import FastMCP
 
 mcp = FastMCP("Time Server")
 
