@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from mcp.server.fastmcp import FastMCP
+from fastmcp import FastMCP
 
 mcp = FastMCP("Time Server")
 
@@ -48,4 +48,5 @@ def generate_password(length: int = 12):
     )
 
 if __name__ == "__main__":
+    print("Starting MCP server..")
     mcp.run()
